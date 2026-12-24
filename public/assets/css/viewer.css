@@ -4,20 +4,55 @@
 
 .viewer { overflow-x: hidden; }
 
+/* ------------------------------------------------------------
+   Share page backdrop: deep maroon with small cream hearts,
+   loosely scattered (drawn in SVG, sharp at any size, no image
+   file). Scoped to the viewer page only — viewer.css loads on
+   /w/<id>, never on the create or edit forms.
+   ------------------------------------------------------------ */
+:root { --maroon: #5A0003; --heart-cream: #DDD2C8; }
+body {
+  background-color: var(--maroon);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='320'%20viewBox='0%200%20300%20320'%3E%3Cg%20fill='%23DDD2C8'%20opacity='0.45'%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(26,44)%20scale(0.52)%20rotate(-14)'/%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(138,28)%20scale(0.72)%20rotate(9)'/%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(232,66)%20scale(0.46)%20rotate(22)'/%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(82,150)%20scale(0.6)%20rotate(-18)'/%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(196,150)%20scale(0.5)%20rotate(7)'/%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(40,244)%20scale(0.56)%20rotate(15)'/%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(250,236)%20scale(0.66)%20rotate(-11)'/%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(150,286)%20scale(0.42)%20rotate(25)'/%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(120,200)%20scale(0.38)%20rotate(-6)'/%3E%3Cpath%20d='M12%2021s-7-4.6-7-10a4%204%200%200%201%207-2.6A4%204%200%200%201%2019%2011c0%205.4-7%2010-7%2010Z'%20transform='translate(8,120)%20scale(0.4)%20rotate(18)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 300px 320px;
+}
+
+/* ------------------------------------------------------------
+   The cream reading card. Every screen's content sits on one of
+   these, so no text or photo is ever directly on the maroon.
+   Double crimson line (two thin lines with a small gap, via
+   border-style:double over the cream fill) plus a soft shadow.
+   ------------------------------------------------------------ */
+.col, .lock-card {
+  background: var(--cream);
+  border: 5px double var(--crimson);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
 /* A centred reading column for screens 2–7 */
 .screen {
   position: relative;
-  padding: 72px 24px;
+  padding: 56px 20px;
   min-height: 100svh;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   text-align: center;
+  background: transparent;
 }
 .col {
   width: 100%;
   max-width: var(--column);
   margin: 0 auto;
+  padding: 40px 28px;
 }
+/* Big inner blocks never exceed the card, so there is no sideways
+   scrolling and photos still fill the card width. */
+.stack, .book, .letter-area, .cake, .candle-cake, .greet-card { max-width: 100%; }
+
+/* Loading / error state sits straight on the maroon, so keep it light. */
+#boot { color: var(--cream); }
+#boot .s-lock__hint, #boot #boot-msg { color: var(--cream); }
 
 .screen h2 {
   font-size: clamp(1.9rem, 4.5vw, 2.8rem);
@@ -40,21 +75,28 @@
 /* ============================================================
    SCREEN 1 — Secret code (deep red, full window, no scroll)
    ============================================================ */
+/* The code screen is a centring container on the maroon page; its content
+   sits on a cream card (.lock-card) like every other screen. */
 .s-lock {
-  background: radial-gradient(130% 120% at 50% -10%, var(--crimson), var(--deep-red));
-  color: #fff;
+  color: var(--ink);
   min-height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 44px clamp(16px, 5vw, 60px);
+}
+.lock-card {
   display: grid;
   grid-template-columns: 1.05fr .95fr;
   align-items: center;
   gap: 24px;
-  padding: 40px clamp(24px, 6vw, 80px);
-  justify-content: center;
+  width: 100%;
+  max-width: min(92vw, 720px);
+  padding: 40px clamp(22px, 4vw, 44px);
 }
 .s-lock__art { display: flex; justify-content: center; }
 .s-lock__pad { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 
-/* falling leaf decoration */
+/* decorative leaf not needed over the card backdrop */
+.s-lock .leaf { display: none; }
 .leaf {
   position: absolute; left: 3%; top: 16%;
   width: 46px; opacity: .85; color: #d8604f;
@@ -96,26 +138,26 @@
 
 .lock-badge {
   width: 52px; height: 52px; border-radius: 50%;
-  background: rgba(255,255,255,.16);
+  background: rgba(196,8,58,.1);
   display: grid; place-items: center;
-  color: #ffd9c7;
+  color: var(--crimson);
 }
 .s-lock__pad h1 {
   font-size: clamp(1.1rem, 2.2vw, 1.4rem);
   font-style: italic; font-weight: 500;
-  color: #ffe6dd;
+  color: var(--ink);
 }
-.s-lock__hint { font-family: var(--font-hand); font-size: 1.25rem; color:#fff; opacity:.95; }
+.s-lock__hint { font-family: var(--font-hand); font-size: 1.25rem; color: var(--crimson); }
 
 /* code dots */
 .dots { display: flex; gap: 16px; }
 .dots span {
   width: 14px; height: 14px; border-radius: 50%;
-  background: rgba(255,255,255,.28);
+  background: rgba(196,8,58,.22);
   transition: background .2s, transform .2s;
 }
-.dots span.filled { background: #fff; transform: scale(1.1); }
-.dots.checking span { background: #fff; animation: dotpulse .7s ease-in-out infinite; }
+.dots span.filled { background: var(--crimson); transform: scale(1.1); }
+.dots.checking span { background: var(--crimson); animation: dotpulse .7s ease-in-out infinite; }
 @keyframes dotpulse { 0%,100% { opacity: .4; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.15); } }
 
 /* keypad */
@@ -125,11 +167,11 @@
 }
 .keypad .key {
   width: clamp(56px, 7vw, 68px); height: clamp(56px, 7vw, 68px);
-  background: rgba(255,255,255,.14);
-  color: #fff; font-size: 1.3rem;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+  background: var(--paper);
+  color: var(--crimson); font-size: 1.3rem;
+  box-shadow: inset 0 0 0 1.5px rgba(196,8,58,.32);
 }
-.keypad .key:hover { background: rgba(255,255,255,.26); }
+.keypad .key:hover { background: #fbe9ee; }
 .keypad .key--wide { grid-column: 2; }
 .keypad .key--back { grid-column: 3; }
 
@@ -140,16 +182,17 @@
 }
 
 .s-lock__foot {
-  position: absolute; bottom: 20px; left: 0; right: 0;
+  grid-column: 1 / -1;
+  order: 3;
+  margin-top: 6px;
   text-align: center; font-family: var(--font-hand);
-  color: rgba(255,255,255,.7); font-size: 1rem;
+  color: var(--ink-soft); font-size: 1.05rem;
 }
-.locked-msg { color:#ffd9c7; min-height: 1.2em; font-family: var(--font-body); font-size:.95rem; }
+.locked-msg { color: var(--deep-red); min-height: 1.2em; font-family: var(--font-body); font-size:.95rem; }
 
 /* ============================================================
    SCREEN 2 — Greeting card (cream)
    ============================================================ */
-.s-greet { background: var(--cream); }
 .greet-card {
   background: var(--paper);
   border-radius: var(--radius);
@@ -177,7 +220,6 @@
 /* ============================================================
    SCREEN 3 — Cake (cream)
    ============================================================ */
-.s-cake { background: var(--cream); }
 .cake-wrap { display: flex; flex-direction: column; align-items: center; }
 .cake {
   width: min(78vw, 320px); margin-top: 30px;
@@ -188,7 +230,6 @@
 /* ============================================================
    SCREEN 4 — Moments (blush polaroid stack)
    ============================================================ */
-.s-moments { background: var(--blush); }
 .stack {
   position: relative;
   width: min(82vw, 330px);
@@ -227,7 +268,6 @@
 /* ============================================================
    SCREEN 5 — Album (page flip)
    ============================================================ */
-.s-album { background: var(--cream); }
 .book {
   width: min(84vw, 340px); height: min(116vw, 460px);
   margin: 30px auto 14px; position: relative;
@@ -265,8 +305,6 @@
 /* ============================================================
    SCREEN 6 — Letter, sealed (cream)
    ============================================================ */
-.s-letter { background: var(--cream); }
-
 /* The envelope and the letter sheet share this positioned area. The sheet is
    absolutely placed over it (in front), and starts below the heading, so the
    opening flap and the emerging letter never cover the heading above. */
@@ -341,11 +379,12 @@
 /* ============================================================
    SCREEN 7 — One last thing (deep red, heart + candles)
    ============================================================ */
-.s-final {
-  background: radial-gradient(130% 120% at 50% 0%, var(--crimson), var(--deep-red));
-  color: #fff;
-}
-.s-final h2, .s-final .eyebrow { color: #fff; }
+.s-final { color: var(--ink); }
+.s-final .eyebrow { color: var(--crimson); }
+.s-final h2, .s-final .fm-title { color: var(--ink); }
+.s-final .tap-hint { color: var(--ink-soft); }
+.s-final .fm-body { color: var(--ink-soft); }
+.s-final .fm-sign { color: var(--crimson); }
 .big-heart {
   width: 120px; height: 120px; margin: 20px auto; cursor: pointer;
   filter: drop-shadow(0 10px 20px rgba(0,0,0,.3));
@@ -402,22 +441,24 @@
    Phone layout (fully usable)
    ============================================================ */
 @media (max-width: 760px) {
-  .s-lock {
+  /* cards go nearly full width with a slim maroon margin */
+  .screen { padding: 40px 12px; }
+  .col { max-width: none; padding: 28px 16px; }
+  .s-lock { padding: 24px 12px; }
+  .lock-card {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
-    gap: 10px; padding: 18px 18px 40px;
+    gap: 8px; padding: 16px 14px; max-width: 94vw;
     align-content: center;
   }
   .s-lock__art { order: 1; }
-  .s-lock__pad { order: 2; gap: 12px; }
-  .s-lock__pad h1 { font-size: 1.1rem; }
-  .polaroid { width: min(50vw, 180px); padding: 10px 10px 34px; transform: rotate(-4deg); }
+  .s-lock__pad { order: 2; gap: 10px; }
+  .s-lock__pad h1 { font-size: 1.05rem; }
+  .polaroid { width: min(44vw, 158px); padding: 9px 9px 30px; transform: rotate(-4deg); }
   .polaroid__name { font-size: 1.1rem; }
   .bow { width: 56px; } .teddy { width: 52px; }
-  .keypad { gap: 10px; }
-  .keypad .key { width: clamp(48px, 13.5vw, 58px); height: clamp(48px, 13.5vw, 58px); font-size: 1.2rem; }
-  .s-lock__foot { bottom: 10px; }
-  .screen { padding: 56px 18px; }
+  .keypad { gap: 9px; }
+  .keypad .key { width: clamp(46px, 12.5vw, 54px); height: clamp(46px, 12.5vw, 54px); font-size: 1.15rem; }
 }
 
 /* Very short phones (e.g. 360×640): keep screen 1 fully visible, no scroll */
@@ -433,7 +474,8 @@
   .s-lock__hint { font-size: 1rem; }
   .dots span { width: 10px; height: 10px; }
   .dots { gap: 12px; }
-  .s-lock { gap: 5px; padding: 16px 16px 14px; }
+  .s-lock { padding: 12px; }
+  .lock-card { gap: 6px; padding: 16px 14px; }
   .leaf { display: none; }
   .locked-msg { font-size: .85rem; }
   .s-lock__foot { display: none; }
