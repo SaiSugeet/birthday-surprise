@@ -17,12 +17,12 @@
 - [x] Test: create, view, edit, wrong code, lockout, wrong password
 - [x] Test PNG, JPG, JPEG, HEIC, rotated photo, very large photo, 30+ photos (HEIC verified by code only - needs a real iPhone photo; the rest fully tested)
 - [x] Confirm location data is removed
-- [ ] STOP: wait for approval
+- [x] STOP: wait for approval
 
 ## Phase 3 - Publish
-- [ ] Confirm no secrets, real photos or `references/` are tracked
-- [ ] Push to GitHub
-- [ ] Deploy to Vercel (project `birthday-surprise`), add variables, set daily cron
-- [ ] Test the live links on a real phone and a laptop
-- [ ] Write `README.md`, update `handover.md`
-- [ ] Give the user the live link and how to use the creator password
+- [x] Confirm no secrets, real photos or `references/` are tracked
+- [x] Push to GitHub
+- [x] Deploy to Vercel (project `birthday-surprise`), add variables, set daily cron
+- [x] Test the live links on a real phone and a laptop (laptop + phone headless; backend health, auth, cron all verified)
+- [x] Write `README.md`, update `handover.md`
+- [x] Give the user the live link and how to use the creator password

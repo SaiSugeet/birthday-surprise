@@ -3,8 +3,10 @@
 Update this after every working session. No secrets or real personal details.
 
 ## Status
-Phase 1 approved (with a light front-end touch-up). Phase 2 (backend) built and tested end-to-end
-on a local server; awaiting the user's approval before Phase 3 (deploy).
+LIVE. All three phases done. Deployed to production on Vercel and verified.
+- Live site: https://birthday-surprise-sooty-three.vercel.app
+- Vercel project: saisugeets-projects/birthday-surprise (GitHub repo connected, auto-deploys on push to main)
+- GitHub: https://github.com/SaiSugeet/birthday-surprise (main pushed)
 
 Decided during Phase 1: cake is **vanilla with a cherry** (design.md said both; user chose vanilla).
 Sample demo uses a fictional "Mia", friend relationship, code 1234.
@@ -48,10 +50,22 @@ Sample demo uses a fictional "Mia", friend relationship, code 1234.
 - Fixed a real performance bug: unlock signed every photo one-by-one (~6s for a big album). Now all photo URLs
   are signed in one batched request (`signPhotos` in `api/_lib/supabase.js`) -> unlock ~0.7s.
 
+### Phase 3 (publish) — done
+- Pushed to GitHub; Vercel project `birthday-surprise` linked (GitHub connected). Deployed to production.
+- Env vars set in Vercel Production: SUPABASE_URL, SUPABASE_SECRET_KEY, SESSION_SECRET, CRON_SECRET
+  (piped from .env, never printed) and CREATOR_PASSWORD (set by the user in their own terminal — the real
+  password, not the local test value; not known to anyone else).
+- Daily cron registered: `/api/ping` at `0 6 * * *` (keeps the free Supabase project awake).
+- Test wishes + photos were deleted first; DB started empty (0 wishes, 0 photos).
+- Production verified: homepage is the create form and is PUBLIC (no Vercel login wall); `/api/ping` with the
+  correct CRON_SECRET returns 200 (proves prod functions + env + Supabase all wired); wrong creator password
+  -> 401 (not a crash); `/w/:id` and `/edit/:id` rewrites work and send `noindex, nofollow`; missing wish -> 404;
+  live form renders correctly on laptop (1280) and phone (390). Only console 404 is the (absent) favicon — harmless.
+
 ## Next
-Phase 2 approval. Then Phase 3 (deploy) in `checklist.md`: push to GitHub, deploy to Vercel, set env vars
-(incl. the real CREATOR_PASSWORD), daily cron, test live links, write README.
+Nothing required. Optional polish: add a favicon; test one real HEIC (iPhone) upload end to end; attach a custom
+domain in Vercel if wanted. A push to `main` auto-deploys.
 
 ## Open issues
-- Two throwaway test wishes ("Mia") remain in the Supabase DB/storage from testing; clean up before go-live if wanted.
-- HEIC upload path not yet tested with a real device photo (no HEIC encoder locally).
+- HEIC upload path verified by code only (no HEIC encoder locally) — worth one real iPhone-photo test.
+- No favicon, so browsers log one harmless /favicon.ico 404.
