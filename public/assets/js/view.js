@@ -327,7 +327,11 @@
     });
     var idx = 0;
     function update() {
-      pages.forEach(function (el, i) { el.classList.toggle("flipped", i < idx); el.style.zIndex = i < idx ? String(i) : String(album.length - i); });
+      // Keep each page's stacking order fixed (highest for the first page). A
+      // flipped page is invisible (its back face is hidden), so it never covers
+      // the page behind it; this keeps the page being turned above the one it
+      // reveals, so the flip animates on EVERY turn, forward and back.
+      pages.forEach(function (el, i) { el.classList.toggle("flipped", i < idx); el.style.zIndex = String(album.length - i); });
       count.textContent = Math.min(idx + 1, album.length) + " / " + album.length;
       prev.disabled = idx === 0; next.disabled = idx >= album.length - 1;
     }
