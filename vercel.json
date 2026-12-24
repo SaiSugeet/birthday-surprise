@@ -1,8 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
   "rewrites": [
     { "source": "/w/:id", "destination": "/view.html" },
-    { "source": "/edit/:id", "destination": "/edit.html" }
+    { "source": "/edit/:id", "destination": "/edit.html" },
+    { "source": "/favicon.ico", "destination": "/favicon.svg" }
   ],
   "headers": [
     {

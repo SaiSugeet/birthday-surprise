@@ -39,7 +39,6 @@
     $("#greeting").value = d.greeting || "";
     $("#letter").value = d.letter || "";
     $("#final").value = d.finalMessage || "";
-    $("#candles").value = d.candleCount || 5;
     $("#view-link").href = d.shareUrl || ("/w/" + ID);
 
     if (d.hero) store.hero = [{ id: ++idSeq, path: d.hero.path, url: d.hero.url, caption: "", existing: true }];
@@ -130,7 +129,6 @@
       greeting: $("#greeting").value.trim(),
       letter: $("#letter").value,
       finalMessage: $("#final").value,
-      candleCount: parseInt($("#candles").value, 10) || 5,
     };
   }
   function validate() {
@@ -140,7 +138,6 @@
     if (!v.relationship) { setError("f-rel", "Please choose one."); fail("f-rel"); }
     if (v.code && !/^\d{4}$/.test(v.code)) { setError("f-code", "The code must be exactly 4 digits (or blank to keep)."); fail("f-code"); }
     if (!v.letter.trim()) { setError("f-letter", "Please write a short letter."); fail("f-letter"); }
-    if (v.candleCount < 1 || v.candleCount > 30) { setError("f-candles", "Choose a number from 1 to 30."); fail("f-candles"); }
     if (store.hero.length !== 1) { setError("f-hero", "Please keep exactly one first-screen photo."); fail("f-hero"); }
     if (store.moments.length < 1) { setError("f-moments", "Keep at least one moment photo."); fail("f-moments"); }
     if (store.album.length < 1) { setError("f-album", "Keep at least one album photo."); fail("f-album"); }
@@ -175,7 +172,7 @@
       var v = readForm();
       var payload = {
         name: v.name, relationship: v.relationship, code: v.code, greeting: v.greeting,
-        letter: v.letter, finalMessage: v.finalMessage, candleCount: v.candleCount,
+        letter: v.letter, finalMessage: v.finalMessage,
         hero: toItem(store.hero[0]),
         moments: store.moments.map(toItem),
         album: store.album.map(toItem),

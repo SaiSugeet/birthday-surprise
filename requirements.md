@@ -18,7 +18,8 @@
 | Greeting line | No | one sentence; hide if blank |
 | Final message | No | 1-2 lines; hide if blank |
 | Photo captions | No | hide if blank |
-| Number of candles | No | default 5; allow 1-30 so they fit on the cake |
+
+The final cake shows a fixed, neat set of lit candles with a cherry on top — there is no "number of candles" field (removed). Old wishes that still store a candle count keep working; the count is ignored.
 
 Relationship only changes small labels (for example "Our Little Album"). Keep partner-style wording such as "my love" for partner only. Never invent personal messages.
 

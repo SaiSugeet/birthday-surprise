@@ -26,3 +26,14 @@
 - [x] Test the live links on a real phone and a laptop (laptop + phone headless; backend health, auth, cron all verified)
 - [x] Write `README.md`, update `handover.md`
 - [x] Give the user the live link and how to use the creator password
+
+## Round 2 - Fixes after live testing
+- [x] Album: every photo (any shape/format) shown whole inside its page; controls visible, no cover
+- [x] Letter: envelope eases down so the flap never covers the heading; letter slides out as a full readable sheet in front
+- [x] Remove tap highlight and mouse/touch focus outline everywhere; keep a focus ring for keyboard only
+- [x] Final screen: heart beats twice -> bursts -> fixed lit candles + cherry -> message + confetti, automatically; no candle tapping/counter; removed the "number of candles" form field (old wishes still work)
+- [x] Moments polaroid: photo fills ~90%, thin borders, ~10% caption strip, card follows the photo's shape
+- [x] Make a Wish: party poppers from both sides; more colourful, better-drawn cake with cherry
+- [x] Speed: functions pinned to Mumbai (bom1); instant feedback on the 4th digit; lazy-load moment/album photos
+- [x] Favicon: drawn vanilla-cake-with-cherry on every page; /favicon.ico no longer 404s
+- [x] Tested all items at laptop + phone with tall/wide/square photos; updated docs; deploy + live check

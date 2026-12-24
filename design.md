@@ -31,14 +31,17 @@ Few colours, soft shadows. Animation should feel special but not busy.
 ## Screens
 1. **Secret code** (crimson). Tilted polaroid with the first photo, a pink bow and a small teddy, name underneath. Lock icon, "something special is waiting", "Enter our secret code", 4 dots, round keys 0-9 and backspace. No enter button: check on the 4th digit. Physical keyboard also works. Wrong code: gentle shake, clear dots. No code hint. Footer: "made with love, for [Name]".
 2. **Greeting card** (cream). Confetti on entry, bow, "THE BEST DAY OF THE YEAR", "Happy Birthday", name with a heart, greeting line. A small "scroll" cue.
-3. **Cake** (cream). Vanilla cake with a cherry on top, simple "Happy Birthday" line. No candles here. Layers build as it scrolls into view and the cherry drops last.
-4. **Moments With You** (blush). Stack of polaroids. Tap, swipe or drag to toss the top one aside; it goes to the back. Position dots (switch to "3 / 40" when there are many). Captions in Caveat.
-5. **Our Little Album** (cream). Pages that turn by dragging a corner, swiping, or arrow buttons. Page counter.
-6. **A Letter, Sealed** (cream). Envelope with a heart wax seal and "tap the seal to open". Seal breaks, flap opens, letter slides out and unfolds. Only the creator's message, addressed to the name. Long letters must scroll comfortably.
-7. **One last thing** (crimson). Big heart, "tap it". On tap: it beats twice, bursts into petals, then the vanilla cherry cake appears with lit candles. Tap each candle to blow it out; show "N candles left". When all are out: confetti, "Happy Birthday [Name]" and the final message.
+3. **Make a Wish** (cream). A colourful vanilla cake — three aligned tiers, white icing, sprinkles, a cherry on top. Tiers build as it scrolls into view and the cherry drops last. On entry, party poppers fire colourful confetti and streamers from both sides. Tasteful, smooth on phones, and off under reduced motion.
+4. **Moments With You** (blush). Stack of polaroids. Each card follows its photo's shape: the photo fills ~90% with thin borders and a ~10% caption strip — never cropped or stretched. Tap, swipe or drag to toss the top one aside; it goes to the back. Position dots (switch to "3 / 40" when there are many). Captions in Caveat.
+5. **Our Little Album** (cream). Pages that turn by dragging a corner, swiping, or arrow buttons. Every photo of any shape is shown whole (contained) inside its page — no cropping or spilling. Arrows and the page counter sit below the page and never cover the photo.
+6. **A Letter, Sealed** (cream). Envelope with a heart wax seal and "tap the seal to open". On tap the envelope eases down and fades back (so the opening flap never reaches the heading), and the letter slides out as a full sheet in front of the envelope, below the heading. Only the creator's message, addressed to the name. Long letters scroll comfortably on phone and laptop.
+7. **One last thing** (crimson). Big heart, "tap it". On tap it beats twice, bursts into petals, then flows into the vanilla cherry cake — a fixed, neat row of lit candles that fills (but doesn't exceed) the top tier, with the cherry clearly on top. No candle tapping. Then, on its own: confetti, "Happy Birthday [Name]" and the final message.
 
 ## Accessibility
-Buttons at least 44px, visible focus, readable contrast, alt text. With reduced motion, replace movement with simple fades and keep every step usable.
+Buttons at least 44px, readable contrast, alt text. A focus ring shows for keyboard users only (`:focus-visible`); mouse and touch show no focus box and no grey tap highlight. With reduced motion, replace movement with simple fades and keep every step usable.
+
+## Favicon
+A small drawn cake (vanilla tiers, white icing, a cherry) on a crimson rounded tile, clear at tab size. `public/favicon.svg`, linked on every page; `/favicon.ico` rewrites to it.
 
 ## Create and edit pages
 Same colours and fonts, calm and plain. One column, clear required marks, friendly error messages.
