@@ -1,0 +1,123 @@
+/* ============================================================
+   Create & edit form — calm, plain, one column. Laptop-first.
+   ============================================================ */
+.create-body { background: var(--cream); min-height: 100svh; }
+
+.create-head {
+  background: radial-gradient(120% 140% at 50% -20%, var(--crimson), var(--deep-red));
+  color: #fff; text-align: center; padding: 48px 20px 40px;
+}
+.create-head h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-style: italic; }
+.create-head p { opacity: .92; margin-top: 8px; font-size: 1.05rem; }
+
+.wrap { max-width: 640px; margin: 0 auto; padding: 28px 20px 80px; }
+
+/* Gate */
+.gate {
+  max-width: 420px; margin: 40px auto; background: var(--paper);
+  border-radius: var(--radius); box-shadow: var(--shadow-soft);
+  padding: 30px 26px; text-align: center;
+}
+.gate svg { color: var(--crimson); }
+.gate h2 { margin-top: 10px; font-style: italic; }
+.gate p { color: var(--ink-soft); margin: 8px 0 18px; }
+
+.field { margin-top: 22px; }
+.field > label { display: block; font-weight: 700; margin-bottom: 7px; }
+.field .req { color: var(--crimson); }
+.field .opt { color: var(--ink-soft); font-weight: 400; font-size: .85em; }
+.field .help { color: var(--ink-soft); font-size: .88rem; margin: 4px 0 7px; }
+
+input[type=text], input[type=password], input[type=number], textarea, select {
+  width: 100%; font-family: var(--font-body); font-size: 1rem;
+  padding: 12px 14px; border: 1.6px solid #e0d2c9; border-radius: 10px;
+  background: #fff; color: var(--ink); min-height: var(--tap);
+}
+input:focus, textarea:focus, select:focus { border-color: var(--crimson); outline: none; }
+textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+
+.code-input { letter-spacing: .5em; text-align: center; font-size: 1.4rem; max-width: 200px; }
+
+.seg { display: flex; gap: 10px; flex-wrap: wrap; }
+.seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.seg label {
+  flex: 1; min-width: 100px; text-align: center; cursor: pointer;
+  padding: 12px; border: 1.6px solid #e0d2c9; border-radius: 10px;
+  background: #fff; font-weight: 600; min-height: var(--tap);
+  display: flex; align-items: center; justify-content: center;
+}
+.seg input:checked + label { border-color: var(--crimson); background: #fbe9ee; color: var(--crimson); }
+.seg input:focus-visible + label { outline: 3px solid var(--crimson); outline-offset: 2px; }
+
+.err-text { color: var(--deep-red); font-size: .9rem; margin-top: 6px; min-height: 1em; }
+.field.invalid input, .field.invalid textarea, .field.invalid select { border-color: var(--deep-red); }
+
+/* Photo pickers */
+.drop {
+  border: 2px dashed #d9c6ba; border-radius: 12px; background: #fffdfb;
+  padding: 22px; text-align: center; cursor: pointer; color: var(--ink-soft);
+}
+.drop:hover, .drop.drag { border-color: var(--crimson); background: #fdf3ee; }
+.drop strong { color: var(--crimson); }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 12px; }
+.thumb {
+  position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+  background: var(--blush); box-shadow: var(--shadow-soft); cursor: grab;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb .rm {
+  position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%;
+  border: none; background: rgba(59,35,40,.72); color: #fff; cursor: pointer; font-size: 14px;
+  display: grid; place-items: center;
+}
+.thumb .ord {
+  position: absolute; bottom: 4px; left: 4px; background: rgba(0,0,0,.5); color: #fff;
+  font-size: 11px; padding: 1px 6px; border-radius: 8px;
+}
+.thumb.dragging { opacity: .4; }
+.single-wrap .thumbs { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+
+.size-note { color: var(--ink-soft); font-size: .85rem; margin-top: 8px; }
+
+.actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  font-family: var(--font-body); font-weight: 700; font-size: 1.05rem;
+  padding: 14px 26px; border-radius: 12px; border: none; cursor: pointer;
+  min-height: var(--tap);
+}
+.btn--primary { background: var(--crimson); color: #fff; }
+.btn--primary:hover { background: var(--deep-red); }
+.btn--ghost { background: transparent; color: var(--crimson); box-shadow: inset 0 0 0 1.6px var(--crimson); }
+
+.form-note {
+  background: #fbe9ee; border-radius: 10px; padding: 12px 14px; color: var(--ink-soft);
+  font-size: .9rem; margin-top: 10px;
+}
+.candle-range { display: flex; align-items: center; gap: 14px; }
+.candle-range input[type=number] { max-width: 100px; }
+
+/* caption field under a thumbnail */
+.thumb-wrap { display: flex; flex-direction: column; gap: 6px; }
+.thumb-wrap input.cap-in {
+  font-size: .82rem; padding: 7px 9px; border: 1.4px solid #e0d2c9; border-radius: 8px;
+  min-height: 34px; background: #fff;
+}
+.single-wrap .thumbs, .thumbs { align-items: start; }
+
+/* progress */
+.progress-panel { margin-top: 20px; background: var(--paper); border-radius: 12px; box-shadow: var(--shadow-soft); padding: 16px 18px; }
+.progress-panel p { margin: 0 0 10px; color: var(--ink); font-weight: 600; }
+.progress-panel .bar { height: 10px; background: #efe0d8; border-radius: 999px; overflow: hidden; }
+.progress-panel .bar span { display: block; height: 100%; width: 0; background: var(--crimson); border-radius: 999px; transition: width .3s ease; }
+
+/* success */
+.success-panel { max-width: 640px; margin: 10px auto 90px; padding: 0 20px; }
+.success-panel > h2 { font-style: italic; font-size: clamp(1.8rem,5vw,2.4rem); text-align: center; }
+.success-sub { color: var(--ink-soft); text-align: center; line-height: 1.6; margin: 8px auto 24px; max-width: 460px; }
+.link-row { margin-top: 18px; }
+.link-row > label { display: block; font-weight: 700; margin-bottom: 6px; }
+.copy { display: flex; gap: 8px; }
+.copy input { flex: 1; font-family: var(--font-body); font-size: .95rem; padding: 11px 12px; border: 1.6px solid #e0d2c9; border-radius: 10px; background: #fff; color: var(--ink); min-height: var(--tap); }
+.copy button { border: none; background: var(--crimson); color: #fff; font-weight: 700; padding: 0 16px; border-radius: 10px; cursor: pointer; min-width: 84px; min-height: var(--tap); }
+.copy button.done { background: #2e8b57; }
+.link-row .warn { color: var(--deep-red); font-size: .88rem; margin-top: 8px; background: #fbe9ee; padding: 9px 12px; border-radius: 8px; }

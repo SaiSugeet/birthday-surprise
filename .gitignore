@@ -1,0 +1,12 @@
+# Never commit these — the repo is PUBLIC
+references/
+.env*
+!.env.example
+.vercel
+node_modules/
+supabase/.temp/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

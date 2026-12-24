@@ -1,0 +1,394 @@
+/* ============================================================
+   Viewer — the 7 surprise screens. Laptop-first.
+   ============================================================ */
+
+.viewer { overflow-x: hidden; }
+
+/* A centred reading column for screens 2–7 */
+.screen {
+  position: relative;
+  padding: 72px 24px;
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+}
+.col {
+  width: 100%;
+  max-width: var(--column);
+  margin: 0 auto;
+}
+
+.screen h2 {
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  font-style: italic;
+  line-height: 1.14;
+  letter-spacing: .2px;
+}
+.screen .lead { color: var(--ink-soft); line-height: 1.6; margin-top: 10px; }
+.screen .hint { line-height: 1.45; }
+
+/* scroll cue arrow */
+.scroll-cue {
+  margin-top: 40px; color: var(--crimson);
+  font-family: var(--font-hand); font-size: 1.1rem;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.scroll-cue svg { animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+/* ============================================================
+   SCREEN 1 — Secret code (deep red, full window, no scroll)
+   ============================================================ */
+.s-lock {
+  background: radial-gradient(130% 120% at 50% -10%, var(--crimson), var(--deep-red));
+  color: #fff;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 24px;
+  padding: 40px clamp(24px, 6vw, 80px);
+  justify-content: center;
+}
+.s-lock__art { display: flex; justify-content: center; }
+.s-lock__pad { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+/* falling leaf decoration */
+.leaf {
+  position: absolute; left: 3%; top: 16%;
+  width: 46px; opacity: .85; color: #d8604f;
+  animation: sway 6s ease-in-out infinite;
+}
+@keyframes sway { 0%,100%{transform:rotate(-8deg)} 50%{transform:rotate(8deg)} }
+
+/* Polaroid */
+.polaroid {
+  background: #fff; padding: 14px 14px 46px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-lift);
+  width: min(78vw, 300px);
+  transform: rotate(-5deg);
+  position: relative;
+}
+.polaroid__photo {
+  width: 100%; aspect-ratio: 5/6; object-fit: cover;
+  border-radius: 3px; background: var(--blush);
+}
+.polaroid__name {
+  position: absolute; left: 0; right: 0; bottom: 12px;
+  font-family: var(--font-hand); color: var(--ink);
+  font-size: 1.35rem;
+}
+.polaroid__name .heart-mini { color: var(--crimson); }
+
+/* bow + teddy stickers */
+.bow {
+  position: absolute; top: -26px; right: 8px;
+  width: 78px; transform: rotate(8deg);
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.2));
+}
+.teddy {
+  position: absolute; bottom: -22px; left: -18px;
+  width: 72px;
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.2));
+}
+
+.lock-badge {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255,255,255,.16);
+  display: grid; place-items: center;
+  color: #ffd9c7;
+}
+.s-lock__pad h1 {
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-style: italic; font-weight: 500;
+  color: #ffe6dd;
+}
+.s-lock__hint { font-family: var(--font-hand); font-size: 1.25rem; color:#fff; opacity:.95; }
+
+/* code dots */
+.dots { display: flex; gap: 16px; }
+.dots span {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: rgba(255,255,255,.28);
+  transition: background .2s, transform .2s;
+}
+.dots span.filled { background: #fff; transform: scale(1.1); }
+
+/* keypad */
+.keypad {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 14px; margin-top: 4px;
+}
+.keypad .key {
+  width: clamp(56px, 7vw, 68px); height: clamp(56px, 7vw, 68px);
+  background: rgba(255,255,255,.14);
+  color: #fff; font-size: 1.3rem;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.keypad .key:hover { background: rgba(255,255,255,.26); }
+.keypad .key--wide { grid-column: 2; }
+.keypad .key--back { grid-column: 3; }
+
+.shake { animation: shake .4s ease; }
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px)}
+  40%{transform:translateX(9px)} 60%{transform:translateX(-7px)} 80%{transform:translateX(5px)}
+}
+
+.s-lock__foot {
+  position: absolute; bottom: 20px; left: 0; right: 0;
+  text-align: center; font-family: var(--font-hand);
+  color: rgba(255,255,255,.7); font-size: 1rem;
+}
+.locked-msg { color:#ffd9c7; min-height: 1.2em; font-family: var(--font-body); font-size:.95rem; }
+
+/* ============================================================
+   SCREEN 2 — Greeting card (cream)
+   ============================================================ */
+.s-greet { background: var(--cream); }
+.greet-card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 54px 30px 60px;
+  position: relative; overflow: hidden;
+}
+.greet-card .tiny-label {
+  letter-spacing: .32em; font-size: .72rem; color: var(--ink-soft);
+  text-transform: uppercase;
+}
+.greet-card .hb {
+  font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: .98; margin-top: 10px;
+}
+.greet-card .hb .word2 { color: var(--crimson); }
+.greet-card .who {
+  font-family: var(--font-hand); color: var(--crimson);
+  font-size: clamp(2rem, 6vw, 2.6rem); margin-top: 6px;
+}
+.greet-card .greeting-line { color: var(--ink-soft); margin-top: 16px; line-height:1.6; }
+.rose { position: absolute; width: 72px; opacity: .9; }
+.rose--br { right: -8px; bottom: -6px; transform: rotate(10deg); }
+.rose--bl { left: -14px; bottom: 30px; transform: rotate(-24deg) scale(.8); }
+
+/* ============================================================
+   SCREEN 3 — Cake (cream)
+   ============================================================ */
+.s-cake { background: var(--cream); }
+.cake-wrap { display: flex; flex-direction: column; align-items: center; }
+.cake {
+  width: min(78vw, 320px); margin-top: 30px;
+  position: relative;
+}
+.cake svg { overflow: visible; }
+
+/* ============================================================
+   SCREEN 4 — Moments (blush polaroid stack)
+   ============================================================ */
+.s-moments { background: var(--blush); }
+.stack {
+  position: relative;
+  width: min(80vw, 320px);
+  height: min(110vw, 420px);
+  margin: 30px auto 12px;
+  touch-action: none;
+}
+.stack .card {
+  position: absolute; inset: 0;
+  background: #fff; padding: 14px 14px 44px;
+  border-radius: 6px; box-shadow: var(--shadow-lift);
+  cursor: grab; user-select: none;
+  will-change: transform;
+}
+.stack .card:active { cursor: grabbing; }
+.stack .card img {
+  width: 100%; height: 78%; object-fit: cover; border-radius: 3px; background: var(--cream);
+  pointer-events: none;
+}
+.stack .card .cap {
+  position: absolute; left: 0; right: 0; bottom: 12px;
+  font-family: var(--font-hand); font-size: 1.3rem; color: var(--ink);
+}
+.dots-row { display: flex; gap: 8px; justify-content: center; margin-top: 10px; min-height: 12px; }
+.dots-row span { width: 8px; height: 8px; border-radius: 50%; background: rgba(59,35,40,.22); transition: background .2s; }
+.dots-row span.on { background: var(--crimson); }
+.count-badge { font-family: var(--font-hand); color: var(--ink-soft); font-size: 1.1rem; }
+.hint { font-family: var(--font-hand); color: var(--ink-soft); font-size: 1.05rem; margin-top: 8px; }
+
+/* ============================================================
+   SCREEN 5 — Album (page flip)
+   ============================================================ */
+.s-album { background: var(--cream); }
+.book {
+  width: min(84vw, 340px); height: min(116vw, 460px);
+  margin: 30px auto 14px; position: relative;
+  perspective: 1600px;
+}
+.book__page {
+  position: absolute; inset: 0;
+  background: var(--paper);
+  border-radius: 6px; box-shadow: var(--shadow-soft);
+  transform-origin: left center;
+  transition: transform .7s ease;
+  backface-visibility: hidden;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  transform-style: preserve-3d;
+}
+.book__page.flipped { transform: rotateY(-168deg); }
+.book__page img { width: 100%; flex: 1; object-fit: cover; border-radius: 4px; }
+.book__page .cap { font-family: var(--font-hand); color: var(--ink-soft); font-size: 1.15rem; }
+.book__controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 4px; }
+.book__controls .round-btn { width: 46px; height: 46px; background: var(--paper); box-shadow: var(--shadow-soft); color: var(--crimson); }
+.book__controls .round-btn[disabled] { opacity: .35; cursor: default; }
+.page-count { font-family: var(--font-hand); color: var(--ink-soft); font-size: 1.1rem; min-width: 64px; }
+
+/* ============================================================
+   SCREEN 6 — Letter, sealed (cream)
+   ============================================================ */
+.s-letter { background: var(--cream); }
+.envelope {
+  width: min(82vw, 340px); aspect-ratio: 4/2.7;
+  margin: 30px auto; position: relative; cursor: pointer;
+}
+.env-body {
+  position: absolute; inset: 0; background: var(--envelope-tan);
+  border-radius: 8px; box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.env-pocket-left, .env-pocket-right {
+  position: absolute; bottom: 0; width: 56%; height: 74%;
+  background: #d7a480;
+}
+.env-pocket-left { left: 0; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+.env-pocket-right { right: 0; clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+.env-flap {
+  position: absolute; top: 0; left: 0; right: 0; height: 60%;
+  background: #e9c19d;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center; transition: transform .7s ease;
+  z-index: 4;
+}
+.envelope.open .env-flap { transform: rotateX(178deg); z-index: 1; }
+.seal {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%);
+  width: 58px; height: 58px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d83b4e, var(--deep-red));
+  display: grid; place-items: center; color: #fff; z-index: 6;
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+  transition: opacity .3s, transform .4s;
+}
+.envelope.open .seal { opacity: 0; transform: translate(-50%,-50%) scale(.4) rotate(40deg); }
+.letter-paper {
+  position: absolute; left: 50%; bottom: 14%;
+  transform: translateX(-50%) translateY(0);
+  width: 86%; background: var(--paper); z-index: 5;
+  border-radius: 4px; box-shadow: var(--shadow-soft);
+  padding: 20px 18px; text-align: left;
+  opacity: 0; max-height: 72%; overflow: auto;
+  transition: transform .8s ease, opacity .5s ease, max-height .8s ease;
+}
+.envelope.open .letter-paper {
+  opacity: 1; transform: translateX(-50%) translateY(-54%);
+  max-height: 150%;
+}
+.letter-paper .salut { font-family: var(--font-hand); color: var(--crimson); font-size: 1.5rem; }
+.letter-paper p { font-family: var(--font-hand); color: var(--ink); font-size: 1.2rem; line-height: 1.5; margin: 8px 0 0; white-space: pre-line; }
+.seal-hint { font-family: var(--font-hand); color: var(--ink-soft); margin-top: 10px; }
+
+/* ============================================================
+   SCREEN 7 — One last thing (deep red, heart + candles)
+   ============================================================ */
+.s-final {
+  background: radial-gradient(130% 120% at 50% 0%, var(--crimson), var(--deep-red));
+  color: #fff;
+}
+.s-final h2, .s-final .eyebrow { color: #fff; }
+.big-heart {
+  width: 120px; height: 120px; margin: 20px auto; cursor: pointer;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,.3));
+}
+.big-heart.beat { animation: beat 1.1s ease; }
+@keyframes beat {
+  0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)}
+  45%{transform:scale(1.18)} 60%{transform:scale(1)}
+}
+.tap-hint { font-family: var(--font-hand); font-size: 1.15rem; opacity: .95; }
+
+.final-stage { width: 100%; max-width: var(--column); margin: 0 auto; }
+.hidden { display: none !important; }
+
+.candle-cake { width: min(80vw, 340px); margin: 10px auto; position: relative; }
+.candles-left { font-family: var(--font-hand); font-size: 1.2rem; margin-top: 6px; }
+.final-message {
+  margin-top: 22px;
+}
+.final-message .fm-title { font-size: clamp(1.8rem,5vw,2.4rem); font-style: italic; }
+.final-message .fm-body { line-height: 1.6; margin-top: 10px; opacity: .95; }
+.final-message .fm-sign { font-family: var(--font-hand); font-size: 1.5rem; margin-top: 16px; }
+
+/* a flame */
+.flame { cursor: pointer; transform-origin: center bottom; }
+.flame.lit .fire { animation: flicker .6s ease-in-out infinite alternate; }
+@keyframes flicker { from{transform:scaleY(1)} to{transform:scaleY(1.15) translateY(-1px)} }
+.flame.out .fire { opacity: 0; }
+.flame.out .smoke { opacity: .7; }
+.smoke { opacity: 0; transition: opacity .4s; }
+
+/* ============================================================
+   Confetti & petals (shared, JS-driven DOM particles)
+   ============================================================ */
+.fx-layer {
+  position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60;
+}
+.confetti-bit {
+  position: absolute; width: 9px; height: 14px; border-radius: 2px;
+  will-change: transform, opacity;
+}
+.petal-bit {
+  position: absolute; width: 16px; height: 16px;
+  background: var(--bow-pink); border-radius: 50% 0 50% 50%;
+  will-change: transform, opacity;
+}
+
+/* ============================================================
+   Phone layout (fully usable)
+   ============================================================ */
+@media (max-width: 760px) {
+  .s-lock {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 10px; padding: 18px 18px 40px;
+    align-content: center;
+  }
+  .s-lock__art { order: 1; }
+  .s-lock__pad { order: 2; gap: 12px; }
+  .s-lock__pad h1 { font-size: 1.1rem; }
+  .polaroid { width: min(50vw, 180px); padding: 10px 10px 34px; transform: rotate(-4deg); }
+  .polaroid__name { font-size: 1.1rem; }
+  .bow { width: 56px; } .teddy { width: 52px; }
+  .keypad { gap: 10px; }
+  .keypad .key { width: clamp(48px, 13.5vw, 58px); height: clamp(48px, 13.5vw, 58px); font-size: 1.2rem; }
+  .s-lock__foot { bottom: 10px; }
+  .screen { padding: 56px 18px; }
+}
+
+/* Very short phones (e.g. 360×640): keep screen 1 fully visible, no scroll */
+@media (max-width: 760px) and (max-height: 720px) {
+  .polaroid { width: 118px; padding: 6px 6px 22px; }
+  .polaroid__name { font-size: .9rem; bottom: 6px; }
+  .bow { width: 40px; top: -15px; } .teddy { width: 36px; bottom: -12px; }
+  .keypad { gap: 7px; }
+  .keypad .key { width: 46px; height: 46px; font-size: 1rem; }
+  .lock-badge { width: 34px; height: 34px; }
+  .s-lock__pad { gap: 7px; }
+  .s-lock__pad h1 { font-size: .95rem; }
+  .s-lock__hint { font-size: 1rem; }
+  .dots span { width: 10px; height: 10px; }
+  .dots { gap: 12px; }
+  .s-lock { gap: 5px; padding: 16px 16px 14px; }
+  .leaf { display: none; }
+  .locked-msg { font-size: .85rem; }
+  .s-lock__foot { display: none; }
+}

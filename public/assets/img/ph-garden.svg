@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-label="Illustration of a person standing on a garden path">
+  <defs>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f2e4"/><stop offset="1" stop-color="#cfe3c6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="480" fill="url(#gSky)"/>
+  <ellipse cx="200" cy="470" rx="260" ry="70" fill="#b7d3a8"/>
+  <path d="M170 480 Q200 300 200 300 Q200 300 230 480 Z" fill="#cdbfae"/>
+  <g fill="#8db87f">
+    <circle cx="70" cy="150" r="55"/><circle cx="110" cy="120" r="45"/><circle cx="55" cy="110" r="38"/>
+    <circle cx="330" cy="140" r="58"/><circle cx="300" cy="110" r="42"/><circle cx="350" cy="110" r="40"/>
+  </g>
+  <rect x="64" y="150" width="10" height="120" fill="#6e5a46"/>
+  <rect x="330" y="150" width="10" height="120" fill="#6e5a46"/>
+  <g>
+    <ellipse cx="200" cy="330" rx="22" ry="34" fill="#f3f1ee"/>
+    <circle cx="200" cy="288" r="15" fill="#e7c4a8"/>
+    <path d="M186 283 q14 -20 28 0 q-6 -4 -14 -4 q-8 0 -14 4Z" fill="#5a3b2e"/>
+  </g>
+  <g fill="#e79ad0" opacity=".9">
+    <circle cx="300" cy="300" r="5"/><circle cx="312" cy="320" r="4"/><circle cx="288" cy="322" r="4"/>
+    <circle cx="96" cy="300" r="5"/><circle cx="84" cy="322" r="4"/><circle cx="110" cy="320" r="4"/>
+  </g>
+</svg>

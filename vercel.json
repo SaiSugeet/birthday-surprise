@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/w/:id", "destination": "/view.html" },
+    { "source": "/edit/:id", "destination": "/edit.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(w|edit)/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
+  "crons": [
+    { "path": "/api/ping", "schedule": "0 6 * * *" }
+  ]
+}

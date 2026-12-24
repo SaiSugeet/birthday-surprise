@@ -1,0 +1,44 @@
+# Design
+
+## Reference images
+`references/1.jpeg` to `10.jpeg` are phone photos of another website shown on a laptop. Ignore the phone status bar, the "Pov" caption, the laptop and the browser. Copy the mood and layout only. Draw original decorations (CSS/SVG); do not extract or reuse their artwork, photos, text or brand.
+
+| Image | Shows |
+|---|---|
+| 1 | Secret code screen |
+| 2 | Greeting card |
+| 3 | Cake (theirs is chocolate and strawberry) |
+| 4 | Moments photo stack |
+| 5 | Album |
+| 6 | Sealed envelope |
+| 7 | Opened letter |
+| 8 | Heart before tapping |
+| 9, 10 | After tapping the heart |
+
+## Style
+Colours (starting points):
+- Crimson `#C4083A`, deep red `#9E0029` - first and last screens
+- Cream `#F7F1EC`, blush `#EBD8D2` - middle screens
+- Bow pink `#E79AD0`, envelope tan `#E3B898`, ink `#3B2328`
+
+Fonts: Playfair Display (headings, often italic), Caveat (handwritten lines), Nunito (body).
+Few colours, soft shadows. Animation should feel special but not busy.
+
+## Layout
+- Screen 1 fills the window: photo left, keypad right. On phones, photo above keypad, all visible without scrolling on a 360x640 screen.
+- Screens 2-7: a centred column about 480px wide with soft sides on laptops, full width on phones. One vertical scroll.
+
+## Screens
+1. **Secret code** (crimson). Tilted polaroid with the first photo, a pink bow and a small teddy, name underneath. Lock icon, "something special is waiting", "Enter our secret code", 4 dots, round keys 0-9 and backspace. No enter button: check on the 4th digit. Physical keyboard also works. Wrong code: gentle shake, clear dots. No code hint. Footer: "made with love, for [Name]".
+2. **Greeting card** (cream). Confetti on entry, bow, "THE BEST DAY OF THE YEAR", "Happy Birthday", name with a heart, greeting line. A small "scroll" cue.
+3. **Cake** (cream). Vanilla cake with a cherry on top, simple "Happy Birthday" line. No candles here. Layers build as it scrolls into view and the cherry drops last.
+4. **Moments With You** (blush). Stack of polaroids. Tap, swipe or drag to toss the top one aside; it goes to the back. Position dots (switch to "3 / 40" when there are many). Captions in Caveat.
+5. **Our Little Album** (cream). Pages that turn by dragging a corner, swiping, or arrow buttons. Page counter.
+6. **A Letter, Sealed** (cream). Envelope with a heart wax seal and "tap the seal to open". Seal breaks, flap opens, letter slides out and unfolds. Only the creator's message, addressed to the name. Long letters must scroll comfortably.
+7. **One last thing** (crimson). Big heart, "tap it". On tap: it beats twice, bursts into petals, then the vanilla cherry cake appears with lit candles. Tap each candle to blow it out; show "N candles left". When all are out: confetti, "Happy Birthday [Name]" and the final message.
+
+## Accessibility
+Buttons at least 44px, visible focus, readable contrast, alt text. With reduced motion, replace movement with simple fades and keep every step usable.
+
+## Create and edit pages
+Same colours and fonts, calm and plain. One column, clear required marks, friendly error messages.

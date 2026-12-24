@@ -1,0 +1,11 @@
+{
+  "name": "birthday-surprise",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An editable birthday surprise website.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.48.1"
+  }
+}

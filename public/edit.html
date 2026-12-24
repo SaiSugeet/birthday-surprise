@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Edit the Birthday Surprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/base.css" />
+<link rel="stylesheet" href="/assets/css/create.css" />
+</head>
+<body class="create-body">
+
+<header class="create-head">
+  <h1>Edit the surprise</h1>
+  <p>Change anything and save. The share link stays the same.</p>
+</header>
+
+<section class="gate" id="status">
+  <p id="status-msg">Loading…</p>
+</section>
+
+<form class="wrap" id="form" hidden novalidate>
+
+  <div class="field" id="f-name">
+    <label for="name">Birthday person's name <span class="req">*</span></label>
+    <input type="text" id="name" maxlength="40" autocomplete="off" />
+    <p class="err-text"></p>
+  </div>
+
+  <div class="field" id="f-rel">
+    <label>Relationship <span class="req">*</span></label>
+    <div class="seg">
+      <input type="radio" name="rel" id="rel-friend" value="friend" />
+      <label for="rel-friend">Friend</label>
+      <input type="radio" name="rel" id="rel-family" value="family" />
+      <label for="rel-family">Family</label>
+      <input type="radio" name="rel" id="rel-partner" value="partner" />
+      <label for="rel-partner">Partner</label>
+    </div>
+    <p class="err-text"></p>
+  </div>
+
+  <div class="field" id="f-code">
+    <label for="code">New secret code <span class="opt">(optional)</span></label>
+    <p class="help">Leave blank to keep the current code. Or type 4 digits to change it.</p>
+    <input type="text" id="code" class="code-input" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
+    <p class="err-text"></p>
+  </div>
+
+  <div class="field" id="f-greeting">
+    <label for="greeting">Greeting line <span class="opt">(optional)</span></label>
+    <input type="text" id="greeting" maxlength="120" />
+  </div>
+
+  <div class="field" id="f-letter">
+    <label for="letter">Letter message <span class="req">*</span></label>
+    <textarea id="letter" maxlength="3000"></textarea>
+    <p class="err-text"></p>
+  </div>
+
+  <div class="field" id="f-final">
+    <label for="final">Final message <span class="opt">(optional)</span></label>
+    <textarea id="final" maxlength="300" style="min-height:80px"></textarea>
+  </div>
+
+  <div class="field" id="f-candles">
+    <label for="candles">Number of candles <span class="opt">(optional)</span></label>
+    <div class="candle-range">
+      <input type="number" id="candles" min="1" max="30" value="5" />
+      <span class="size-note">candles on the final cake</span>
+    </div>
+    <p class="err-text"></p>
+  </div>
+
+  <div class="field single-wrap" id="f-hero">
+    <label>First screen photo <span class="req">*</span></label>
+    <p class="help">Exactly one. Remove it and add another to replace it.</p>
+    <div class="drop" data-target="hero" data-single="1" tabindex="0" role="button">
+      <strong>Choose a photo</strong> or drag it here
+      <input type="file" accept="image/png,image/jpeg,image/heic,image/heif" hidden />
+    </div>
+    <div class="thumbs" data-thumbs="hero"></div>
+    <p class="err-text"></p>
+  </div>
+
+  <div class="field" id="f-moments">
+    <label>Moments photos <span class="req">*</span></label>
+    <p class="help">At least one. Drag to reorder, edit captions, add or remove.</p>
+    <div class="drop" data-target="moments" tabindex="0" role="button">
+      <strong>Add photos</strong> or drag them here
+      <input type="file" accept="image/png,image/jpeg,image/heic,image/heif" multiple hidden />
+    </div>
+    <div class="thumbs" data-thumbs="moments"></div>
+    <p class="err-text"></p>
+  </div>
+
+  <div class="field" id="f-album">
+    <label>Album photos <span class="req">*</span></label>
+    <p class="help">At least one. Drag to reorder, edit captions, add or remove.</p>
+    <div class="drop" data-target="album" tabindex="0" role="button">
+      <strong>Add photos</strong> or drag them here
+      <input type="file" accept="image/png,image/jpeg,image/heic,image/heif" multiple hidden />
+    </div>
+    <div class="thumbs" data-thumbs="album"></div>
+    <p class="err-text"></p>
+  </div>
+
+  <div class="form-note" id="form-top-error" hidden></div>
+
+  <div class="actions">
+    <a class="btn btn--ghost" id="view-link" target="_blank" rel="noopener">View the surprise</a>
+    <button type="submit" class="btn btn--primary" id="save-btn">Save changes</button>
+  </div>
+
+  <div class="progress-panel" id="progress" hidden>
+    <p id="progress-text">Saving…</p>
+    <div class="bar"><span id="progress-bar"></span></div>
+  </div>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<script src="/assets/js/photo.js"></script>
+<script src="/assets/js/edit.js"></script>
+</body>
+</html>

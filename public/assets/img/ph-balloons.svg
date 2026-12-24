@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-label="Illustration of a person holding balloons">
+  <defs>
+    <linearGradient id="bBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e9f2"/><stop offset="1" stop-color="#efe0ea"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="480" fill="url(#bBg)"/>
+  <g stroke="#b79" stroke-width="1.5" fill="none" opacity=".5">
+    <path d="M150 150 C150 300 180 320 200 340"/>
+    <path d="M210 120 C210 300 200 320 200 340"/>
+    <path d="M260 160 C260 300 220 320 200 340"/>
+  </g>
+  <ellipse cx="150" cy="130" rx="40" ry="48" fill="#c4083a"/>
+  <ellipse cx="210" cy="100" rx="44" ry="52" fill="#e79ad0"/>
+  <ellipse cx="262" cy="140" rx="38" ry="46" fill="#f3b63c"/>
+  <ellipse cx="140" cy="120" rx="12" ry="16" fill="#fff" opacity=".4"/>
+  <ellipse cx="200" cy="90" rx="12" ry="16" fill="#fff" opacity=".4"/>
+  <g>
+    <ellipse cx="200" cy="400" rx="24" ry="34" fill="#f3f1ee"/>
+    <circle cx="200" cy="356" r="16" fill="#e7c4a8"/>
+    <path d="M184 350 q16 -18 32 0 q-7 -5 -16 -5 q-9 0 -16 5Z" fill="#4a2f26"/>
+  </g>
+</svg>
