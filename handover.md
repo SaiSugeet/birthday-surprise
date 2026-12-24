@@ -3,10 +3,32 @@
 Update this after every working session. No secrets or real personal details.
 
 ## Status
-LIVE. All three phases done. Deployed to production on Vercel and verified.
+LIVE. All three phases done, plus a round of fixes after the user's live testing.
 - Live site: https://birthday-surprise-sooty-three.vercel.app
 - Vercel project: saisugeets-projects/birthday-surprise (GitHub repo connected, auto-deploys on push to main)
 - GitHub: https://github.com/SaiSugeet/birthday-surprise (main pushed)
+
+### Round 2 (fixes after live testing) — done & deployed
+- Album: photos shown whole (object-fit: contain), never cropped or spilling; arrows + counter below, clear.
+- Letter: envelope eases down and fades; the letter slides out as a full sheet IN FRONT, below the heading
+  (the flap never covers the heading). Markup restructured into `.letter-area` > `.envelope` + `.letter-sheet`.
+- Moments: each card is sized by JS to its photo's shape (~90% photo, thin borders, ~10% caption strip); no crop.
+- Final screen: heart beats twice -> bursts -> fixed neat row of lit candles + cherry on top -> message +
+  confetti, all automatically. Removed candle tapping, the "tap each flame" text and the "candles left" counter.
+  Removed the "number of candles" field from create + edit forms. Old wishes keep working (stored count ignored).
+- Make a Wish: party poppers (confetti + streamers) from both sides; a more colourful, better-drawn cake.
+- Removed the tap highlight and mouse/touch focus outline everywhere; kept a `:focus-visible` ring for keyboard.
+- Favicon: drawn vanilla-cake-with-cherry `public/favicon.svg` linked on every page; `/favicon.ico` rewrites to it.
+- Speed (item 7): functions pinned to Mumbai `"regions":["bom1"]` next to Supabase (ap-south-1); instant
+  feedback on the 4th digit ("Opening…" + pulsing dots); moment/album photos lazy-load.
+  - Measured on production (same path): a DB round trip (`/api/ping`) went from ~1.4s warm / 2.9s cold to
+    ~0.3s warm / ~1.5s cold. Opening after the 4th digit: teaser ~0.35s, unlock ~0.4-0.5s warm (was "a few
+    seconds"; the two causes were far-away functions, now co-located, and the per-photo signing fixed in round 1).
+- Bug found & fixed: in PREVIEW mode `var DATA = null` (declared low in view.js) reset the data that the preview
+  boot had already set, so screens 4-7 never built in preview. Declaration moved to the top. The demo page now
+  reuses the real viewer in preview mode (seeds sample data), and the duplicate `viewer.js` was removed.
+- Tested every item at laptop (1280) and phone (390) with tall/wide/square photos (headless Chrome), in preview
+  and against a throwaway live test wish (created and deleted by me). The user's wish `4wnss2jkt38m` was untouched.
 
 Decided during Phase 1: cake is **vanilla with a cherry** (design.md said both; user chose vanilla).
 Sample demo uses a fictional "Mia", friend relationship, code 1234.
